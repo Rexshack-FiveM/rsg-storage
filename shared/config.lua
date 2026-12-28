@@ -1,9 +1,10 @@
 Config = {}
 
 Config.AutoDatabase = true    -- make the tables on start (otherwise import sql/rsg-storage.sql)
-Config.UseTarget = true       -- rsg-target at the storage sites; without it a marker and the E key are used
+Config.UseTarget = true       -- rsg-target at the storage sites; without it the E key next to the clerk is used
 Config.Command = 'storage'    -- opens the page anywhere: your units and the auctions (false for none)
-Config.Distance = 3.0         -- metres from a site's door
+Config.Distance = 3.0         -- metres from the clerk at a site's door
+Config.Npc = { Model = 's_m_y_dockwork_01', Scenario = 'WORLD_HUMAN_CLIPBOARD', Range = 50.0 } -- the clerk of every site, seen from Range metres on. false for an invisible spot
 Config.Blip = { sprite = 473, colour = 47, scale = 0.7 } -- false for none
 Config.MaxUnits = 2           -- units a character can rent at the same time (units won at an auction do not count)
 

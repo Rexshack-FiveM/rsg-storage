@@ -11,7 +11,7 @@
 | `server/auction.lua` | auctions and the days to clear out |
 | `server/requests.lua` | what the page asks for |
 | `server/admin.lua` | the staff command and the export |
-| `client/` | blips, markers, target and the page |
+| `client/` | blips, the clerks, target and the page |
 
 ## The life of a unit
 | Status | Meaning | Ends |
@@ -28,6 +28,8 @@ Every tenancy has its own stash (`storage:<unit>:<number>`), so the next tenant 
 |---|---|
 | `Sizes`, `Price` | slots and grams of each size; the rent is `Base + slots * Slot + kilograms * Kilo` |
 | `Units`, or `units` of a site | the units of a site, in order. Add new ones at the end; the number of a unit never changes |
+| `Npc` | the clerk with a clipboard at every site: `Model`, `Scenario` and the `Range` in metres from which they are there. Only the player's own game makes them, the server does not know them. `false`: no clerk, only the spot. The same spot is used when the model cannot be loaded |
+| `door`, `heading` of a site | where the clerk stands (z is the ground) and where they look |
 | `MaxUnits` | units one character can rent. Units won at an auction do not count |
 | `Rent.Days`, `GraceHours` | days between payments; hours to pay after one failed |
 | `Rent.Offline` | take rent from the bank of a tenant who is offline. With `false`, whoever is away on the day of payment is late |
@@ -64,7 +66,7 @@ A deleted character: their unit goes to auction, their highest bid is dropped (t
 Channel `storage`: `set rsg_webhook_storage "<url>"`. Events: `rented`, `left`, `late`, `lost`, `auction`, `bid`, `won`, `no_bids`, `cleared`, `expired`, `admin`. Switches: `Config.LogRent`, `LogAuctions`, `LogBids` (off), `LogClear`, `LogAdmin`; `Config.LogAlert` marks large winning bids.
 
 ## To check in game
-- The marker of each of the 13 sites is at a door and can be reached on foot. The places come from the game's own scripts (doors of cargo warehouses and private garages) but were not visited.
+- The clerk of each of the 13 sites stands on the ground in front of a door, not in a wall, looks away from it and can be reached on foot. The places come from the game's own scripts (doors of cargo warehouses and private garages) but were not visited. To move a clerk, change `door` and `heading` in `shared/sites.lua`; the server measures the distance to `door`.
 - The blip (sprite 473, a warehouse) and its colour.
 - The inventory opens right after the page closes, with the mouse.
 - The mails in the phone.

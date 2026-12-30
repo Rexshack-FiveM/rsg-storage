@@ -152,7 +152,7 @@ local function allowed(p)
     end
     return false
 end
--- No inventoryFilter: rsg-inventory 2.25.0 never matches it for swapItems.
+-- No inventoryFilter: rsg-inventory before 2.26.2 never matches it for swapItems.
 local function hook() S.guard(function() inv:RegisterHook('swapItems', allowed) end) end
 
 ---------------------------------------------------------------- database
